@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { Outlet, useNavigate} from "react-router-dom" // import useNavigate
+import { Outlet, Navigate, useNavigate} from "react-router-dom" // import useNavigate // import Navigate component
 import NavBar from "./NavBar"
 
 function Layout() {
@@ -30,9 +30,8 @@ function Layout() {
 
   return (
     <div className="layout">
-      { /* Pass logout as a prop to Navbar */}
-      <NavBar logout={logout} />
-        { /*Pass login function to Outlet as context */}
+{/* Add conditional rendering so users have to be logged in to see pages on the site */}
+      {isLoggedIn ? <NavBar logout={logout}  /> : <Navigate to="/login" />}
       <Outlet context={login}/>
     </div>
   )
